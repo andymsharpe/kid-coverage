@@ -3,15 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kid Coverage – how text reminders work</title>
+<title>Kid Coverage – school pickup and drop-off reminders for parents</title>
 <style>
   body { font: 17px/1.6 Georgia, "Times New Roman", serif; color: #1f2933; background: #fbfaf7; margin: 0; }
   main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .25rem; }
   h2 { font-size: 1.2rem; margin: 2.2rem 0 .4rem; }
+  h3 { font-size: 1.05rem; margin: 1.6rem 0 .3rem; }
   .lede { color: #52606d; margin-top: 0; }
   blockquote { margin: 1rem 0; padding: .8rem 1rem; background: #fff; border-left: 4px solid #2f6f6a; }
   .sms { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; white-space: pre-wrap; }
+  form { background: #fff; border: 1px solid #d9d4c7; border-radius: 6px; padding: 1.25rem; margin: 1rem 0; }
+  label { display: block; font-weight: bold; margin-top: .9rem; }
+  label:first-of-type { margin-top: 0; }
+  input[type=text], input[type=tel] { font: inherit; width: 100%; box-sizing: border-box; padding: .55rem .6rem;
+    border: 1px solid #9aa5b1; border-radius: 4px; margin-top: .25rem; }
+  .consent { display: flex; gap: .7rem; align-items: flex-start; font-weight: normal; font-size: .95rem; margin-top: 1.1rem; }
+  .consent input { width: 1.3rem; height: 1.3rem; margin-top: .2rem; flex: none; }
+  button { font: inherit; font-weight: bold; color: #fff; background: #2f6f6a; border: 0; border-radius: 4px;
+    padding: .7rem 1.4rem; margin-top: 1.1rem; cursor: pointer; }
+  button:hover, button:focus-visible { background: #245753; }
+  :focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+  .trap { position: absolute; left: -9999px; }
+  .note { font-size: .92rem; color: #52606d; }
   a { color: #2f6f6a; }
   footer { margin-top: 3rem; font-size: .9rem; color: #52606d; }
 </style>
@@ -19,50 +33,70 @@
 <body>
 <main>
   <h1>Kid Coverage</h1>
-  <p class="lede">Family school-run reminders by text message, operated by Andrew Sharpe, a private individual.</p>
+  <p class="lede">School pickup and drop-off reminders for working parents. Operated by Andrew Sharpe.</p>
 
-  <h2>What this is</h2>
-  <p>Kid Coverage is a private family calendar. When a child's school drop-off or pickup has no adult
-  assigned on an upcoming date, it sends a text message to the parent so they can arrange someone.
-  The parent replies with the name of the person covering and receives a confirmation.</p>
-  <p>It is not a commercial service. Nothing is sold or advertised, and no marketing messages are ever sent.</p>
+  <h2>What it does</h2>
+  <p>Kid Coverage combines your custody schedule, your children's school calendars and your work hours,
+  and finds the days when nobody is lined up for a drop-off or pickup: early-release days, school
+  closures, and runs that clash with work. It texts you ahead of time so you can arrange someone,
+  and keeps reminding you until you reply with who is covering.</p>
+  <p class="note">Kid Coverage is in a limited pilot. Signing up puts you on the pilot list; we set up
+  your schedule with you before any reminders start. There is no charge during the pilot.</p>
 
-  <h2>Who can receive messages</h2>
-  <p>Only members of Andrew Sharpe's immediate family. There is no public sign-up, no web form, and no way
-  for anyone outside the family to be added. Phone numbers are never collected from the public or
-  obtained from any third party.</p>
+  <h2 id="signup">How to sign up for text reminders</h2>
+  <p>There are two ways to sign up. Both ask for your agreement before any message is sent.</p>
 
-  <h2>How a family member signs up (opt-in)</h2>
-  <p>Consent is given verbally and in person, directly to Andrew Sharpe:</p>
-  <ol>
-    <li>The family member asks to receive reminders and gives their own mobile number for that purpose.</li>
-    <li>Andrew Sharpe reads them the following statement and they agree to it:</li>
-  </ol>
-  <blockquote>"You will get automated text messages from Kid Coverage about school drop-offs and
-  pickups that need someone to cover them. How often depends on the school calendar, usually a few
-  messages a week. Message and data rates may apply. You can reply STOP at any time to stop the
-  messages, or HELP for help. Is that okay?"</blockquote>
-  <ol start="3">
-    <li>Only after they say yes is their number entered. The first message they receive confirms the
-  enrolment and repeats how to opt out:</li>
-  </ol>
-  <blockquote class="sms">Kid Coverage: No one is lined up for Sam's 11:30 am pickup on Wed Dec 16. Who's covering? Reply with a name.
+  <h3>1. Sign up on this page</h3>
+  <form method="post" action="https://script.google.com/macros/s/AKfycbz5njGvaFWO7aYtU-gy0ey6mjQff4MLYpowqLJ_QRWewGkSL5_AvK604q3Qn5R7bGWA/exec">
+    <label for="name">Your name</label>
+    <input type="text" id="name" name="name" autocomplete="name" maxlength="60" required>
+
+    <label for="phone">Mobile number</label>
+    <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 555-5555" required>
+
+    <div class="trap" aria-hidden="true">
+      <label for="website">Leave this empty</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <label class="consent" for="consent">
+      <input type="checkbox" id="consent" name="consent" value="yes" required>
+      <span>I agree to receive automated text messages from Kid Coverage (operated by Andrew Sharpe)
+      about school drop-offs and pickups that need someone to cover them. Message frequency varies.
+      Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a
+      condition of any purchase. See the <a href="terms.html">Terms &amp; Conditions</a> and
+      <a href="privacy.html">Privacy Policy</a>.</span>
+    </label>
+
+    <button type="submit">Sign up for reminders</button>
+  </form>
+
+  <h3>2. Sign up by text</h3>
+  <p>Text <strong>JOIN</strong> to <strong>(636) 789-1485</strong>. By texting JOIN you agree to receive
+  automated text messages from Kid Coverage about school drop-offs and pickups. Message frequency
+  varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.</p>
+
+  <h3>What happens next</h3>
+  <p>You receive this confirmation text:</p>
+  <blockquote class="sms">Kid Coverage: You're signed up for school drop-off and pickup reminders. Msg frequency varies. Msg &amp; data rates may apply.
 Reply STOP to opt out, HELP for help.</blockquote>
+  <p>After that, reminders look like this, and you reply with a name:</p>
+  <blockquote class="sms">Kid Coverage: No one is lined up for Sam's 11:30 am pickup on Wed Dec 16. Who's covering? Reply with a name.</blockquote>
 
   <h2>Message frequency and cost</h2>
-  <p>Message frequency varies with the school calendar. Message and data rates may apply, depending
-  on your mobile plan. Kid Coverage itself is free.</p>
+  <p>Message frequency varies with the school calendar, usually a few messages a week. Message and
+  data rates may apply, depending on your mobile plan.</p>
 
   <h2>How to stop or get help</h2>
   <p>Reply <strong>STOP</strong> to any message to stop all messages immediately. Reply
-  <strong>HELP</strong> for help, or email <a href="mailto:asharpe@flightcalc.com">asharpe@flightcalc.com</a>. You can also
-  simply ask Andrew Sharpe to remove you.</p>
+  <strong>HELP</strong> for help, or email <a href="mailto:asharpe@flightcalc.com">asharpe@flightcalc.com</a>.</p>
 
   <h2>Privacy</h2>
-  <p>Mobile numbers and consent are never shared with or sold to anyone. See the
-  <a href="privacy.html">privacy policy</a>.</p>
+  <p>Your mobile number and consent are never shared with or sold to anyone. See the
+  <a href="privacy.html">Privacy Policy</a>.</p>
 
-  <footer>Kid Coverage · operated by Andrew Sharpe · <a href="terms.html">Terms &amp; Conditions</a> · <a href="privacy.html">Privacy policy</a></footer>
+  <footer>Kid Coverage · operated by Andrew Sharpe ·
+    <a href="terms.html">Terms &amp; Conditions</a> · <a href="privacy.html">Privacy Policy</a></footer>
 </main>
 </body>
 </html>
